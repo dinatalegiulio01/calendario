@@ -1,0 +1,41 @@
+CALENDARIO PER PENSIONATI 60+ - VERSIONE DI PROVA ANDROID
+
+Contenuto: sito PWA installabile, logo INPS allegato incorporato, calendario locale e collegamento Google Calendar.
+Questa e' una versione di test, non una app ufficiale INPS.
+
+1. PUBBLICAZIONE HTTPS (da computer)
+- Estrai lo ZIP in una cartella.
+- Crea un repository pubblico su GitHub (non caricare password o segreti).
+- Carica nella radice del repository i file index.html, app.js, style.css, sw.js, manifest.webmanifest, icon-192.png, icon-512.png e la cartella assets.
+- In Settings > Pages seleziona Deploy from a branch, branch main, folder /(root).
+- Attendi l'indirizzo HTTPS fornito da GitHub Pages, ad esempio https://NOME.github.io/NOME-REPOSITORY/.
+- In alternativa usa un altro hosting statico HTTPS. Il progetto non ha backend.
+
+2. CONFIGURAZIONE GOOGLE (da computer)
+- Apri https://console.cloud.google.com/ e crea un progetto.
+- In APIs & Services > Library abilita Google Calendar API.
+- In Google Auth Platform configura Branding, Audience (External per un account Gmail privato) e Data Access.
+- Se il progetto e' in modalita Testing, aggiungi il tuo indirizzo Gmail tra i test users.
+- Crea un OAuth Client ID di tipo Web application.
+- In Authorized JavaScript origins inserisci SOLO l'origine dell'URL del sito (es. https://NOME.github.io, senza percorso finale).
+- Copia il Client ID (termina in .apps.googleusercontent.com). NON serve creare o incollare alcun client secret nell'app.
+- Verifica che lo scope richiesto sia https://www.googleapis.com/auth/calendar.events.
+
+3. PROVA SUL SAMSUNG S25+
+- Apri in Chrome l'URL HTTPS della tua app.
+- Controlla il logo e prova un evento locale.
+- Premi Collega Google Calendar, incolla il Client ID e premi Accedi con Google.
+- Scegli il tuo account e concedi l'accesso agli eventi del calendario.
+- Verifica che compaiano gli appuntamenti esistenti del calendario principale.
+- Crea un evento di prova e controlla che appaia anche in Google Calendar.
+- In Chrome: menu a tre puntini > Aggiungi a schermata Home > Installa (le etichette possono variare).
+
+LIMITI IMPORTANTI
+- La sincronizzazione e' manuale tramite Aggiorna eventi, non push in background. L'accesso Google scade e puo' richiedere una nuova autorizzazione.
+- In modalita Google, nuovi eventi sono creati nel calendario principale; gli eventi locali gia' salvati restano locali.
+- Vengono letti eventi del calendario principale da 2 anni fa a 5 anni nel futuro.
+- Gli eventi Google ricorrenti vengono mostrati come singole occorrenze; modificare/eliminare un'occorrenza puo' cambiare solo quell'occorrenza.
+- Le notifiche push non sono ancora implementate.
+- In modalita locale i dati restano nel browser: non cancellare i dati del sito.
+- La PWA richiede HTTPS per l'installazione completa e la cache offline. Google Calendar richiede connessione Internet.
+- Per proteggere la privacy, valuta un hosting privato prima di caricare file personali. Il codice e il logo sono pubblici se usi GitHub Pages pubblico, ma gli appuntamenti Google non vengono pubblicati nel repository.
